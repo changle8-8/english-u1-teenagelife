@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>必修一 Unit 1 Teenage Life · 专属学习应用</title>
+<style>
+:root{
+  --indigo:#4f46e5; --violet:#7c3aed; --pink:#db2777;
+  --ink:#1e2233; --sub:#5b6478; --line:#e7e9f3;
+  --bg:#f4f6fd; --card:#ffffff;
+  --ok:#059669; --okbg:#ecfdf5; --no:#e11d48; --nobg:#fff1f2;
+  --amber:#d97706; --amberbg:#fffbeb;
+  --shadow:0 6px 22px rgba(79,70,229,.08),0 1px 3px rgba(0,0,0,.04);
+  --shadow-h:0 12px 34px rgba(79,70,229,.16),0 2px 6px rgba(0,0,0,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Segoe UI",Arial,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.7;
+  background-image:radial-gradient(circle at 12% -5%,#e9e6ff 0,transparent 32%),radial-gradient(circle at 92% 0%,#e3f0ff 0,transparent 28%);
+  background-attachment:fixed;
+}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+
+/* ===== header ===== */
+header{
+  background:linear-gradient(120deg,#4f46e5,#7c3aed 55%,#a21caf);
+  color:#fff;padding:30px 0 26px;position:relative;overflow:hidden;
+}
+header::after{content:"";position:absolute;right:-60px;top:-70px;width:260px;height:260px;border:36px solid rgba(255,255,255,.10);border-radius:50%}
+header::before{content:"";position:absolute;left:-40px;bottom:-90px;width:200px;height:200px;border:28px solid rgba(255,255,255,.08);border-radius:50%}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative;z-index:1;flex-wrap:wrap}
+.hd h1{font-size:26px;letter-spacing:.5px;line-height:1.3}
+.hd h1 small{display:block;font-size:14px;font-weight:400;opacity:.9;margin-top:5px}
+.tagline{margin-top:12px;font-size:14px;opacity:.95;max-width:640px}
+.hd-actions{display:flex;align-items:center;gap:14px}
+.ring{position:relative;width:74px;height:74px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .pct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;font-weight:700;line-height:1}
+.ring .pct span{font-size:9px;font-weight:400;opacity:.85;margin-top:3px}
+.btn-ghost{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);color:#fff;padding:8px 14px;border-radius:10px;font-size:13px;cursor:pointer;transition:.2s}
+.btn-ghost:hover{background:rgba(255,255,255,.28)}
+
+/* ===== nav ===== */
+nav{background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.nav-in{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:13px 15px;font-size:14px;color:var(--sub);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;font-weight:500;transition:.18s;position:relative}
+.tab:hover{color:var(--indigo)}
+.tab.on{color:var(--indigo);border-bottom-color:var(--indigo);font-weight:700}
+.badge{position:absolute;top:5px;right:3px;background:var(--no);color:#fff;font-size:10px;min-width:16px;height:16px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 4px;font-weight:700}
+
+main{padding:26px 0 70px}
+.section{display:none;animation:fade .3s ease}
+.section.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:22px;margin-bottom:18px}
+.card h2{font-size:19px;margin-bottom:4px;display:flex;align-items:center;gap:9px}
+.card h2 .bar{width:4px;height:20px;border-radius:3px;background:linear-gradient(var(--indigo),var(--violet));flex:none}
+.card h3{font-size:15px;margin:18px 0 8px;color:var(--indigo)}
+.lead{color:var(--sub);font-size:14px;margin-bottom:14px}
+.muted{color:var(--sub);font-size:13px}
+.hl{background:linear-gradient(transparent 62%,#ffe08a 62%);font-weight:600}
+.en{font-family:"Segoe UI",Arial,sans-serif}
+.chip{display:inline-block;background:#eef2ff;color:var(--indigo);border-radius:7px;padding:1px 9px;font-size:12px;font-weight:600;margin:2px 4px 2px 0}
+.chip.g{background:var(--okbg);color:var(--ok)}
+.chip.o{background:var(--amberbg);color:var(--amber)}
+.chip.r{background:var(--nobg);color:var(--no)}
+
+/* overview */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.goal{background:linear-gradient(135deg,#f7f7ff,#eef4ff);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.goal .n{font-size:12px;color:var(--violet);font-weight:700;letter-spacing:1px}
+.goal p{margin-top:5px;font-size:14px}
+.quote{border-left:4px solid var(--amber);background:var(--amberbg);padding:12px 16px;border-radius:0 10px 10px 0;font-style:italic;color:#7c5b12;font-size:14px}
+
+/* vocab cards */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:8px}
+.vcard{perspective:800px;height:132px;cursor:pointer}
+.vinner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.vcard.flip .vinner{transform:rotateY(180deg)}
+.vface{position:absolute;inset:0;backface-visibility:hidden;border-radius:13px;padding:14px;display:flex;flex-direction:column;justify-content:center;border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden}
+.vfront{background:linear-gradient(135deg,#ffffff,#f6f4ff)}
+.vfront .w{font-size:19px;font-weight:700;color:var(--ink)}
+.vfront .ph{font-size:12px;color:var(--sub);margin-top:2px}
+.vfront .hint{font-size:11px;color:#a3a8bb;margin-top:8px}
+.vback{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;transform:rotateY(180deg)}
+.vback .pos{font-size:11px;opacity:.85}
+.vback .cn{font-size:14px;font-weight:600;margin-top:3px;line-height:1.4}
+.vback .fm{font-size:11px;opacity:.9;margin-top:7px;border-top:1px solid rgba(255,255,255,.3);padding-top:6px}
+
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f7f8ff;color:var(--indigo);font-weight:700;font-size:13px}
+tr:nth-child(even) td{background:#fbfcff}
+
+.pattern{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:11px;background:linear-gradient(135deg,#fff,#f8faff)}
+.pattern .sen{font-size:15px;font-weight:600;color:var(--ink)}
+.pattern .cn{font-size:13px;color:var(--sub);margin-top:4px}
+.pattern .pt{font-size:12px;color:var(--violet);margin-top:8px;background:#f3f0ff;display:inline-block;padding:2px 9px;border-radius:6px}
+
+.gram{border-left:3px solid var(--violet);padding:2px 0 2px 15px;margin:14px 0}
+.gram .t{font-weight:700;color:var(--violet);font-size:15px}
+.gram .d{font-size:14px;margin:5px 0}
+.tipbar{background:var(--amberbg);border:1px solid #fde68a;border-radius:10px;padding:11px 14px;font-size:13px;color:#7c5b12;margin-top:12px}
+
+/* text */
+.para{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:11px;background:#fff}
+.para .en{font-size:14.5px}
+.para .cn{font-size:13px;color:var(--sub);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.para .idx{display:inline-block;background:var(--indigo);color:#fff;font-size:11px;width:20px;height:20px;border-radius:50%;text-align:center;line-height:20px;margin-right:7px}
+.showcn{font-size:12px;color:var(--indigo);background:#eef2ff;border:0;border-radius:8px;padding:5px 11px;cursor:pointer;margin-top:8px}
+.showcn:hover{background:#e0e7ff}
+.para .cn.hide{display:none}
+.letter{background:#fffdf7;border:1px solid #fde68a;border-radius:12px;padding:16px 18px;font-size:14px;line-height:1.9}
+.letter .lbl{color:var(--amber);font-weight:700;font-size:12px}
+
+/* quiz */
+.qbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.qstat{font-size:13px;color:var(--sub)}
+.qstat b{color:var(--indigo);font-size:15px}
+.mod{font-size:13px;font-weight:700;color:var(--violet);margin:20px 0 10px;padding-bottom:6px;border-bottom:2px solid #ede9fe;display:flex;align-items:center;gap:8px}
+.mod .mk{background:var(--violet);color:#fff;font-size:11px;padding:1px 8px;border-radius:6px}
+.q{border:1px solid var(--line);border-radius:13px;padding:15px 17px;margin-bottom:12px;background:#fff;transition:.2s}
+.q.right{border-color:#a7f3d0;background:linear-gradient(135deg,#fff,#f0fdf8)}
+.q.wrong{border-color:#fecdd3;background:linear-gradient(135deg,#fff,#fff5f6)}
+.q .qt{font-size:14.5px;font-weight:600;margin-bottom:10px}
+.q .qt .no{display:inline-block;min-width:22px;height:22px;background:#eef2ff;color:var(--indigo);border-radius:6px;font-size:12px;line-height:22px;text-align:center;margin-right:8px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt{text-align:left;border:1px solid var(--line);background:#fafbff;border-radius:9px;padding:8px 13px;font-size:14px;cursor:pointer;transition:.15s;color:var(--ink)}
+.opt:hover{border-color:var(--indigo);background:#f2f4ff}
+.opt.sel{background:#eef2ff;border-color:var(--indigo);font-weight:600}
+.opt.c{background:var(--okbg)!important;border-color:var(--ok)!important;color:var(--ok)!important;font-weight:700}
+.opt.x{background:var(--nobg)!important;border-color:var(--no)!important;color:var(--no)!important;font-weight:700}
+.fillrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fillrow input{border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:14px;min-width:180px;flex:1;font-family:inherit}
+.fillrow input:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 3px #eef2ff}
+.mini{border:0;border-radius:9px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;background:var(--indigo);color:#fff}
+.mini:hover{background:#4338ca}
+.fb{font-size:13px;margin-top:10px;padding:9px 12px;border-radius:8px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--okbg);color:var(--ok)}
+.fb.no{background:var(--nobg);color:var(--no)}
+.fb .ans{font-weight:700}
+
+/* wrong book */
+.witem{border:1px solid var(--line);border-left:4px solid var(--no);border-radius:11px;padding:13px 16px;margin-bottom:10px;background:#fff}
+.witem .qt{font-size:14px;font-weight:600}
+.witem .meta{font-size:12px;color:var(--sub);margin-top:5px}
+.witem .fb{margin-top:8px}
+.empty{text-align:center;color:var(--sub);padding:46px 10px;font-size:14px}
+.empty .big{font-size:40px;color:#c7cbe0;margin-bottom:8px}
+
+/* toast */
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 20px;border-radius:11px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:99;box-shadow:var(--shadow-h)}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+footer{text-align:center;color:#9aa0b5;font-size:12px;padding:24px 0 34px}
+
+@media(max-width:600px){
+  .hd h1{font-size:21px}.card{padding:17px}.wrap{padding:0 14px}
+  .tab{padding:11px 12px;font-size:13px}
+}
+@media print{
+  header,nav,.showcn,.mini,.btn-ghost,#toast,.qbar{display:none!important}
+  body{background:#fff}.wrap{max-width:100%}
+  .section{display:block!important;page-break-before:always}
+  .card{box-shadow:none;border-color:#ccc}
+  .para .cn.hide{display:block}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hd">
+    <div>
+      <h1>Unit 1 · Teenage Life<small>人教版《英语》必修 第一册（2019 新课标）· 高一上学期</small></h1>
+      <div class="tagline">核心词汇 → 重点短语 → 重点句型 → 语法要点 → 课文精读 → 练习闯关 → 错题本，一站式搞定。</div>
+    </div>
+    <div class="hd-actions">
+      <div class="ring">
+        <svg width="74" height="74">
+          <circle cx="37" cy="37" r="31" stroke="rgba(255,255,255,.25)" stroke-width="7" fill="none"/>
+          <circle id="ringArc" cx="37" cy="37" r="31" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="195" stroke-dashoffset="195"/>
+        </svg>
+        <div class="pct"><div id="pctNum">0%</div><span>掌握度</span></div>
+      </div>
+      <button class="btn-ghost" onclick="resetAll()">重置进度</button>
+      <button class="btn-ghost" onclick="window.print()">打印/导出</button>
+    </div>
+  </div>
+</header>
+
+<nav><div class="wrap nav-in" id="nav"></div></nav>
+
+<main class="wrap">
+  <section class="section on" id="s-overview"></section>
+  <section class="section" id="s-vocab"></section>
+  <section class="section" id="s-phrase"></section>
+  <section class="section" id="s-pattern"></section>
+  <section class="section" id="s-grammar"></section>
+  <section class="section" id="s-text"></section>
+  <section class="section" id="s-quiz"></section>
+  <section class="section" id="s-wrong"></section>
+</main>
+
+<div id="toast"></div>
+<footer>内容依据人教版《英语》必修 第一册（2019 年版）Unit 1 Teenage Life 整理 · 学习应用</footer>
+
+<script>
+/* ==================== DATA ==================== */
+const VOCAB = [
+  {w:"teenage",ph:"/ˈtiːneɪdʒ/",pos:"adj.",cn:"十几岁的（13–19岁）；青少年的",fm:"teenager n. 青少年"},
+  {w:"volunteer",ph:"/ˌvɒlənˈtɪə(r)/",pos:"n./v.",cn:"志愿者；自愿（做）",fm:"voluntary adj. 自愿的"},
+  {w:"debate",ph:"/dɪˈbeɪt/",pos:"n./v.",cn:"辩论；争论",fm:"debate on sth 就某事辩论"},
+  {w:"prefer",ph:"/prɪˈfɜː(r)/",pos:"v.",cn:"较喜欢；更喜欢",fm:"prefer A to B；preference n."},
+  {w:"content",ph:"/ˈkɒntent/",pos:"n.",cn:"内容；目录；主题",fm:"[pl.] 目录"},
+  {w:"movement",ph:"/ˈmuːvmənt/",pos:"n.",cn:"动作；运动；活动",fm:"move v. 移动"},
+  {w:"suitable",ph:"/ˈsuːtəbl/",pos:"adj.",cn:"合适的；适用的",fm:"be suitable for 对……适合"},
+  {w:"actually",ph:"/ˈæktʃuəli/",pos:"adv.",cn:"事实上；的确",fm:"actual adj. 实际的"},
+  {w:"challenge",ph:"/ˈtʃælɪndʒ/",pos:"n./v.",cn:"挑战；艰巨任务；向……挑战",fm:"challenging adj. 有挑战性的"},
+  {w:"title",ph:"/ˈtaɪtl/",pos:"n.",cn:"名称；标题；职称；头衔",fm:""},
+  {w:"topic",ph:"/ˈtɒpɪk/",pos:"n.",cn:"话题；标题",fm:""},
+  {w:"freshman",ph:"/ˈfreʃmən/",pos:"n.",cn:"（大学或高中）一年级新生",fm:"freshmen (复)"},
+  {w:"confusing",ph:"/kənˈfjuːzɪŋ/",pos:"adj.",cn:"难以理解的；令人困惑的（形容事物）",fm:"confuse v. → confused adj.（人）感到困惑的"},
+  {w:"fluent",ph:"/ˈfluːənt/",pos:"adj.",cn:"（尤指外语）流利的；熟练的",fm:"fluently adv.；fluency n."},
+  {w:"graduate",ph:"/ˈɡrædʒueɪt/",pos:"v./n.",cn:"毕业；毕业生",fm:"graduation n. 毕业"},
+  {w:"recommend",ph:"/ˌrekəˈmend/",pos:"v.",cn:"建议；推荐；介绍",fm:"recommendation n.；recommend that sb (should) do"},
+  {w:"sign up (for sth)",ph:"",pos:"短语",cn:"报名（参加课程）",fm:"sign up for a course 报名课程"},
+  {w:"advanced",ph:"/ədˈvɑːnst/",pos:"adj.",cn:"高级的；高等的；先进的",fm:"advance n./v. 前进；发展"},
+  {w:"literature",ph:"/ˈlɪtrətʃə(r)/",pos:"n.",cn:"文学；文学作品",fm:"advanced literature 高级文学"},
+  {w:"extra-curricular",ph:"/ˌekstrə kəˈrɪkjələ(r)/",pos:"adj.",cn:"课外的；课程以外的",fm:"extra adj. 额外的"},
+  {w:"obviously",ph:"/ˈɒbviəsli/",pos:"adv.",cn:"显然；明显地",fm:"obvious adj. 明显的"},
+  {w:"quit",ph:"/kwɪt/",pos:"v.",cn:"停止；戒掉；离开",fm:"过去式/过去分词 quit 或 quitted"},
+  {w:"responsible",ph:"/rɪˈspɒnsəbl/",pos:"adj.",cn:"负责的；有责任的",fm:"responsibility n. 责任；be responsible for"},
+  {w:"solution",ph:"/səˈluːʃn/",pos:"n.",cn:"解决办法；答案",fm:"solve v. 解决"},
+  {w:"schedule",ph:"/ˈʃedjuːl/",pos:"n./v.",cn:"工作计划；日程安排；安排；预定",fm:"a busy schedule 繁忙的日程"},
+  {w:"editor",ph:"/ˈedɪtə(r)/",pos:"n.",cn:"主编；编辑；编者",fm:"edit v. 编辑"},
+  {w:"adventure",ph:"/ədˈventʃə(r)/",pos:"n.",cn:"冒险；奇遇",fm:"adventurous adj. 爱冒险的"},
+  {w:"youth",ph:"/juːθ/",pos:"n.",cn:"青年时期；青春",fm:""},
+  {w:"survival",ph:"/səˈvaɪvl/",pos:"n.",cn:"生存；幸存；幸存事物",fm:"survive v. → survivor n."},
+  {w:"expert",ph:"/ˈekspɜːt/",pos:"n./adj.",cn:"专家；行家；熟练的；内行的",fm:"be an expert at/on 擅长"},
+  {w:"behaviour",ph:"/bɪˈheɪvjə(r)/",pos:"n.",cn:"行为；举止",fm:"behave v. 表现；举止"},
+  {w:"generation",ph:"/ˌdʒenəˈreɪʃn/",pos:"n.",cn:"一代（人）",fm:"the younger generation 年轻一代"},
+  {w:"attract",ph:"/əˈtrækt/",pos:"v.",cn:"吸引；引起……的注意（或兴趣）",fm:"attractive adj. → attraction n.；be attracted to 喜爱"},
+  {w:"focus",ph:"/ˈfəʊkəs/",pos:"v./n.",cn:"集中（注意力）；（使）调节焦距；中心；焦点",fm:"focus on 集中；特别关注"},
+  {w:"addicted",ph:"/əˈdɪktɪd/",pos:"adj.",cn:"有瘾的；上瘾的；入迷的",fm:"addict n. 入迷的人；be addicted to"},
+  {w:"adult",ph:"/ˈædʌlt/",pos:"n./adj.",cn:"成年人；成年的；成熟的",fm:""}
+];
+
+const PHRASES = [
+  {en:"sign up (for sth)",cn:"报名（参加课程）",note:"sign up for advanced literature 报名高级文学课"},
+  {en:"be responsible for",cn:"对……负责",note:"for 不能丢；get used to being responsible for..."},
+  {en:"be attracted to",cn:"喜爱；被……吸引",note:"to 是介词，后接名词/动名词"},
+  {en:"focus on",cn:"集中；特别关注",note:"focus on other things in life"},
+  {en:"be addicted to",cn:"对……很入迷；对……上瘾",note:"to 是介词，后接名词/动名词"},
+  {en:"prefer…to…",cn:"喜欢……多于……",note:"prefer A to B，to 是介词；prefer doing to doing"},
+  {en:"clean up",cn:"打扫（或清除）干净",note:"clean up the park 清理公园"},
+  {en:"be suitable for",cn:"对……适合的",note:"不用 to；sth be suitable for sb"},
+  {en:"get used to (doing) sth",cn:"习惯于（做）某事",note:"to 是介词，后接名词/代词/动名词"},
+  {en:"be good at",cn:"擅长",note:"I'm good at it."},
+  {en:"make the team",cn:"入选球队；成为队员",note:"I'll find a way to make the team next year."},
+  {en:"hand out",cn:"分发",note:"hand out food to homeless people"},
+  {en:"keep up with",cn:"跟上（进度）；与……并驾齐驱",note:"keep up with the other students"},
+  {en:"be worried about",cn:"担心……",note:"be worried about keeping up with..."},
+  {en:"drop out of",cn:"退学；退出",note:"drop out of school 辍学"},
+  {en:"look forward to",cn:"盼望；期待",note:"to 是介词，后接动名词"},
+  {en:"make the most of",cn:"充分利用",note:"make the most of your education"},
+  {en:"on my own",cn:"独自地；靠自己",note:"improve on my own 靠自己提高"}
+];
+
+const PATTERNS = [
+  {en:"Going from junior high school to senior high school is a really big challenge.",cn:"从初中升入高中是一项巨大的挑战。",pt:"动词-ing 形式（动名词短语）作主语"},
+  {en:"The first week was a little confusing.",cn:"第一周有点令人困惑。",pt:"a little + 形容词短语，作表语"},
+  {en:"My adviser recommended that I should sign up for advanced literature because I like English and I'm good at it.",cn:"我的指导老师建议我报名高级文学课，因为我喜欢英语而且擅长它。",pt:"recommend that sb (should) do 虚拟语气；because 引导原因状语从句"},
+  {en:"I'll find a way to improve on my own so that I can make the team next year.",cn:"我会自己想办法提高，以便明年能入选球队。",pt:"so that 引导目的状语从句（以便）"},
+  {en:"I know I'll have to study harder ... and get used to being responsible for a lot more.",cn:"我知道我必须更加努力……并习惯承担更多的责任。",pt:"get used to doing，to 是介词"},
+  {en:"Studying hard isn't always fun, but I'll be well prepared for university or whatever else comes in the future.",cn:"努力学习并不总是有趣的，但我会为大学或将来的任何事情做好充分准备。",pt:"动名词作主语；be well prepared for 为……做好充分准备"},
+  {en:"It is not unusual for teenagers of your generation to be attracted to computer games and the online world.",cn:"对你们这一代的青少年来说，被电脑游戏和网络世界吸引并不罕见。",pt:"It is + adj. + for sb + to do 句型"},
+  {en:"But spending too much time online is unhealthy and makes it very difficult to focus on other things in life.",cn:"但是花太多时间上网是不健康的，而且会使人很难专注于生活中的其他事情。",pt:"make it + adj. + to do，it 作形式宾语"},
+  {en:"Why not discuss the problem together?",cn:"为什么不一起讨论这个问题呢？",pt:"Why not do sth? 提建议句型"},
+  {en:"I am sure he will listen to you, since you are his good friend.",cn:"我确信他会听你的，因为你是他的好朋友。",pt:"since 引导原因状语从句（既然）"}
+];
+
+const GRAMMAR = [
+  {t:"一、三类短语（本单元核心语法）",d:"以某个词为中心词、 together 构成的一组词，叫短语。判断类型记住一条：<b>找中心词（head word）</b>。",
+   ex:[["名词短语 NP","以名词为中心词","a round paper plate；two clubs；the advanced literature course"],
+       ["形容词短语 AdjP","以形容词为中心词","a little confusing；so big；very nice and patient；too difficult but very interesting"],
+       ["副词短语 AdvP","以副词为中心词","pretty soon；quite quickly；well enough；quite well"]],
+   tip:"多个形容词修饰名词的顺序：a <b>beautiful old French</b> painting（美→旧→国籍）。修饰语再多也不改变短语类型。"},
+  {t:"二、动词-ing 形式作主语",d:"动词或动词短语作主语时，要用 -ing 形式，谓语一般用单数。",
+   ex:[["课文原句","Going from junior high school to senior high school <b>is</b> a really big challenge."],
+       ["课文原句","Studying hard <b>isn't</b> always fun."],
+       ["谚语","Seeing is believing. 百闻不如一见。"]],
+   tip:"动名词短语很长时，谓语仍用单数；如 Studying hard <b>isn't</b> always fun，不用 aren't。"},
+  {t:"三、recommend 的虚拟语气",d:"recommend 表示“建议”时，后接 that 从句，从句谓语用 <b>(should) + 动词原形</b>，should 可以省略。",
+   ex:[["课文原句","My adviser recommended that I <b>(should) sign up</b> for advanced literature."],
+       ["例句","I recommend that you <b>(should) see</b> your doctor."],
+       ["另一用法","recommend sth to sb：I recommended the novel <b>to</b> my pen pal."]],
+   tip:"同类用法的动词还有 suggest、advise、insist、require 等（建议/要求类）。"},
+  {t:"四、介词 to 后接动名词",d:"有些短语里的 to 是介词，后面接名词、代词或动词 -ing 形式。",
+   ex:[["get used to doing","习惯于做……：get used to <b>being</b> responsible for a lot more"],
+       ["be attracted to","喜爱：be attracted to <b>computer games</b>"],
+       ["be addicted to","对……上瘾：become addicted to <b>the Internet</b>"],
+       ["look forward to","盼望：look forward to <b>seeing</b> you"]],
+   tip:"记住：这些 to 后面“只吃名词/动名词”，不吃动词原形。"}
+];
+
+const TEXTP = [
+  {en:"Hi! My name is Adam and I'm a freshman at senior high school. Going from junior high school to senior high school is a really big challenge. The first week was a little confusing.",cn:"你好！我叫亚当，是高中一名新生。从初中升入高中是一个很大的挑战。第一周有点令人困惑。"},
+  {en:"First, I had to think very carefully about which courses I wanted to take. The school adviser helped me choose the suitable ones: maths, English, chemistry, world history, and Chinese. I know that Chinese is a very difficult language, but I hope to be fluent when I graduate. My adviser recommended that I should sign up for advanced literature because I like English and I'm good at it.",cn:"首先，我必须非常仔细地思考要选哪些课程。学校的指导老师帮我选了合适的科目：数学、英语、化学、世界历史和语文。我知道中文是一门很难的语言，但我希望毕业时能说得流利。我的指导老师建议我报名高级文学课，因为我喜欢英语并且擅长它。"},
+  {en:"I had to choose extra-curricular activities, too. I tried to join the school football team, but the coach told me that I didn't play well enough. Obviously, I was unhappy, but I won't quit. I'll find a way to improve on my own so that I can make the team next year. I joined a volunteer club instead. Every Wednesday, we work at a soup kitchen and hand out food to homeless people in the community.",cn:"我还得选择课外活动。我尝试加入学校足球队，但教练说我踢得不够好。显然，我很不开心，但我不会放弃。我会自己想办法提高，以便明年能入选球队。我改而加入了一个志愿者俱乐部。每周三，我们在施粥所工作，向社区里无家可归的人分发食物。"},
+  {en:"I know I'll have to study harder as a senior high school student and get used to being responsible for a lot more. I'm a bit worried about keeping up with the other students in my advanced course, and it'll be quite difficult to get used to all the homework. Still, I'm happy to be here. Studying hard isn't always fun, but I'll be well prepared for university or whatever else comes in the future.",cn:"我知道作为一名高中生，我必须更加努力地学习，并习惯承担更多的责任。我有点担心在高级课程里跟不上其他同学，而且要适应所有作业也相当困难。尽管如此，我还是很高兴来到这里。努力学习并不总是有趣的，但我会为大学或将来的任何事情做好充分准备。"}
+];
+
+const ADVICE = "Dear Worried Friend,\n  You wrote that you are very worried about your friend, Chen Lei. I understand quite well that you are anxious and feel terrible. You think that your friend plays computer games too often and spends too much time online.\n  I recommend that you talk to your friend about his behaviour. It is not unusual for teenagers of your generation to be attracted to computer games and the online world. But spending too much time online is unhealthy and makes it very difficult to focus on other things in life. Some students even become addicted to the Internet and cannot concentrate on school and family life. I think you should encourage your friend to try new hobbies. Why not discuss the problem together? I am sure he will listen to you, since you are his good friend.\nAll the best,\nSusan Luo";
+
+const EASYMIST = [
+  "confusing（令人困惑的，形容事物）≠ confused（感到困惑的，形容人）",
+  "quit 的过去式、过去分词均为 quit（也可 quitted）",
+  "recommend that sb (should) do，should 常省略，动词用原形",
+  "get used to doing，to 是介词，后接动名词",
+  "be responsible for 的 for 不能丢；responsibility 是名词",
+  "be attracted to / be addicted to 的 to 是介词",
+  "prefer A to B 的 to 是介词；prefer doing to doing",
+  "be suitable for 用 for，不用 to",
+  "fluent adj. → fluently adv. → fluency n.",
+  "动名词作主语，谓语用单数：Studying hard isn't always fun."
+];
+
+/* 题库：type = choice | fill | judge；答案设计为短且唯一 */
+const QUIZ = [
+  {id:1,mod:"核心词汇",type:"choice",q:"“challenge”作名词时的意思是？",opts:["挑战；艰巨任务","改变","机会","选择"],ans:"挑战；艰巨任务"},
+  {id:2,mod:"核心词汇",type:"choice",q:"“confusing”的意思是？",opts:["感到困惑的","令人困惑的","清楚的","流利的"],ans:"令人困惑的"},
+  {id:3,mod:"核心词汇",type:"fill",q:"形容词 responsible 的名词形式是？（只填单词）",ans:"responsibility",accept:["responsibility"]},
+  {id:4,mod:"核心词汇",type:"fill",q:"quit 的过去式是？（只填一个词）",ans:"quit",accept:["quit","quitted"]},
+  {id:5,mod:"核心词汇",type:"fill",q:"fluent 的副词形式是？（只填单词）",ans:"fluently",accept:["fluently"]},
+  {id:6,mod:"核心词汇",type:"choice",q:"“recommend”的意思是？",opts:["建议；推荐","拒绝","放弃","抱怨"],ans:"建议；推荐"},
+  {id:7,mod:"核心词汇",type:"fill",q:"solve（解决）的名词形式是？（只填单词）",ans:"solution",accept:["solution"]},
+  {id:8,mod:"核心词汇",type:"fill",q:"attract（吸引）的形容词形式是？（只填单词）",ans:"attractive",accept:["attractive"]},
+
+  {id:9,mod:"重点短语",type:"choice",q:"“报名参加（课程）”对应的短语是？",opts:["sign up for","clean up","focus on","keep up with"],ans:"sign up for"},
+  {id:10,mod:"重点短语",type:"choice",q:"“对……负责”的正确搭配是？",opts:["be responsible to","be responsible for","be responsible with","be responsible at"],ans:"be responsible for"},
+  {id:11,mod:"重点短语",type:"choice",q:"get used to 后面的动词应该用哪种形式？",opts:["动词原形","动词-ing 形式","过去式","to do"],ans:"动词-ing 形式"},
+  {id:12,mod:"重点短语",type:"choice",q:"“喜欢 A 多于 B”的英文结构是？",opts:["prefer A to B","prefer A than B","like A to B","prefer A for B"],ans:"prefer A to B"},
+  {id:13,mod:"重点短语",type:"choice",q:"“集中；特别关注”对应的短语是？",opts:["focus on","hand out","drop out of","be good at"],ans:"focus on"},
+
+  {id:14,mod:"重点句型",type:"choice",q:"My adviser recommended that I ___ sign up for advanced literature.",opts:["should","must","will","would"],ans:"should"},
+  {id:15,mod:"重点句型",type:"fill",q:"___ (study) hard isn't always fun. 用 study 的适当形式填空（只填一个词，首字母大写）",ans:"Studying",accept:["studying","Studying"]},
+  {id:16,mod:"重点句型",type:"choice",q:"“Why not discuss the problem together?”的作用是？",opts:["提出建议","表达惊讶","询问原因","表示同意"],ans:"提出建议"},
+  {id:17,mod:"重点句型",type:"choice",q:"It is not unusual for teenagers ___ to computer games.",opts:["to be attracted","being attracted","attracted","attract"],ans:"to be attracted"},
+
+  {id:18,mod:"语法要点",type:"choice",q:"短语“a round paper plate”属于哪一类？",opts:["名词短语 NP","形容词短语 AdjP","副词短语 AdvP"],ans:"名词短语 NP"},
+  {id:19,mod:"语法要点",type:"choice",q:"短语“quite quickly”属于哪一类？",opts:["名词短语 NP","形容词短语 AdjP","副词短语 AdvP"],ans:"副词短语 AdvP"},
+  {id:20,mod:"语法要点",type:"choice",q:"短语“so big”属于哪一类？",opts:["名词短语 NP","形容词短语 AdjP","副词短语 AdvP"],ans:"形容词短语 AdjP"},
+  {id:21,mod:"语法要点",type:"choice",q:"判断短语类型的诀窍是？",opts:["看单词数量","找中心词","看第一个词","看最后一个词"],ans:"找中心词"},
+  {id:22,mod:"语法要点",type:"judge",q:"“a beautiful old French painting”的语序是正确的。",ans:"对",opts:["对","错"]},
+
+  {id:23,mod:"课文理解",type:"choice",q:"Adam 选择了哪些课程？",opts:["数学、英语、化学、世界历史、语文","数学、物理、化学、历史、中文","英语、文学、历史、地理、语文","数学、英语、生物、世界历史、中文"],ans:"数学、英语、化学、世界历史、语文"},
+  {id:24,mod:"课文理解",type:"choice",q:"第三段中“make the team”的意思是？",opts:["组建球队","入选球队","带领球队","离开球队"],ans:"入选球队"},
+  {id:25,mod:"课文理解",type:"choice",q:"Adam 担心的是什么？",opts:["选不到合适的课程","在高级课程里跟不上其他同学","无法加入志愿者俱乐部","毕业时中文不够流利"],ans:"在高级课程里跟不上其他同学"},
+  {id:26,mod:"课文理解",type:"choice",q:"哪句话最能看出 Adam 对高中生活有信心？",opts:["The first week was a little confusing.","I won't quit.","I'll be well prepared for university or whatever else comes in the future.","I was unhappy."],ans:"I'll be well prepared for university or whatever else comes in the future."},
+
+  {id:27,mod:"易错辨析",type:"judge",q:"confusing 用来形容人“感到困惑”。",ans:"错",opts:["对","错"]},
+  {id:28,mod:"易错辨析",type:"judge",q:"get used to 后面接动词原形。",ans:"错",opts:["对","错"]},
+  {id:29,mod:"易错辨析",type:"judge",q:"be responsible for 中的 for 不能省略。",ans:"对",opts:["对","错"]},
+  {id:30,mod:"易错辨析",type:"judge",q:"recommend that sb must do 是正确的虚拟语气表达。",ans:"错",opts:["对","错"]}
+];
+
+/* ==================== STATE ==================== */
+const KEY="g1u1_app_v1";
+let state=JSON.parse(localStorage.getItem(KEY)||"{}");
+if(!state.wrong)state.wrong={};       // {qid:{count,ts}}
+if(!state.answered)state.answered={};  // {qid: true/false}
+if(!state.flipped)state.flipped={};    // {wordIdx:true}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));refreshBadge();refreshRing();}
+
+const SECTIONS=[
+  {id:"overview",name:"单元概览"},{id:"vocab",name:"核心词汇"},{id:"phrase",name:"重点短语"},
+  {id:"pattern",name:"重点句型"},{id:"grammar",name:"语法要点"},{id:"text",name:"课文精读"},
+  {id:"quiz",name:"练习闯关"},{id:"wrong",name:"错题本"}
+];
+
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),1900);}
+
+/* ==================== NAV ==================== */
+function buildNav(){
+  const nav=document.getElementById("nav");
+  nav.innerHTML=SECTIONS.map((s,i)=>`<div class="tab ${i===0?'on':''}" data-id="${s.id}" onclick="go('${s.id}')">${s.name}${s.id==='wrong'?'<span class="badge" id="badge" style="display:none">0</span>':''}</div>`).join("");
+}
+function go(id){
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.id===id));
+  document.querySelectorAll(".section").forEach(s=>s.classList.toggle("on",s.id==="s-"+id));
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(id==="wrong")renderWrong();
+}
+function refreshBadge(){
+  const b=document.getElementById("badge");if(!b)return;
+  const n=Object.keys(state.wrong).filter(k=>state.wrong[k].count>0).length;
+  b.style.display=n?"flex":"none";b.textContent=n;
+}
+function refreshRing(){
+  const total=QUIZ.length;
+  const done=Object.keys(state.answered).length;
+  const right=Object.values(state.answered).filter(Boolean).length;
+  const flip=Object.keys(state.flipped).length;
+  const pct=Math.round((right*0.7+Math.min(flip,VOCAB.length)*0.3)/(total*0.7+VOCAB.length*0.3)*100);
+  document.getElementById("pctNum").textContent=pct+"%";
+  document.getElementById("ringArc").style.strokeDashoffset=195-195*pct/100;
+}
+
+/* ==================== RENDER SECTIONS ==================== */
+function renderOverview(){
+  document.getElementById("s-overview").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>本单元学什么</h2>
+    <p class="lead">Unit 1 Teenage Life（青少年生活）——围绕“高中新生活”展开，读美国高中生活、谈课外活动、写建议信、了解各国青少年。</p>
+    <div class="quote">“Good habits formed at youth make all the difference.” — Aristotle<br>青年时期养成的好习惯会带来截然不同的人生。——亚里士多德</div>
+    <h3>学习目标（In this unit, you will…）</h3>
+    <div class="grid2">
+      <div class="goal"><div class="n">GOAL 01</div><p>阅读关于美国高中生活的文章（The Freshman Challenge）</p></div>
+      <div class="goal"><div class="n">GOAL 02</div><p>听、谈高中生的课外活动（school clubs / youth camp）</p></div>
+      <div class="goal"><div class="n">GOAL 03</div><p>写青少年的问题与建议信（A Letter of Advice）</p></div>
+      <div class="goal"><div class="n">GOAL 04</div><p>了解其他国家的青少年生活（Video Time）</p></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2><span class="bar"></span>使用说明</h2>
+    <p class="lead">按左侧顺序学，最后做练习闯关。做错的题会自动进入“错题本”，重做正确后即可移出。进度自动保存在本机。</p>
+    <p class="muted">词汇卡片点击可翻面看释义；课文段落点击“看译文”可展开中文对照；“打印/导出”可生成纸质版。</p>
+  </div>`;
+}
+function renderVocab(){
+  const cards=VOCAB.map((v,i)=>`
+    <div class="vcard ${state.flipped[i]?'flip':''}" onclick="flipCard(${i})">
+      <div class="vinner">
+        <div class="vface vfront"><div class="w en">${v.w}</div><div class="ph en">${v.ph||'&nbsp;'}</div><div class="hint">点击翻面看释义 ↻</div></div>
+        <div class="vface vback"><div class="pos">${v.pos}</div><div class="cn">${v.cn}</div><div class="fm">${v.fm||'&nbsp;'}</div></div>
+      </div>
+    </div>`).join("");
+  document.getElementById("s-vocab").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>核心词汇（${VOCAB.length} 个）</h2>
+    <p class="lead">点击卡片翻面记忆：正面单词 + 音标，背面词性 + 释义 + 词族搭配。内容严格来自教材词汇表与单元注释。</p>
+    <div class="vgrid">${cards}</div>
+  </div>
+  <div class="card">
+    <h2><span class="bar"></span>高频词族（构词记忆）</h2>
+    <table><thead><tr><th>动词 / 基础词</th><th>派生词</th><th>核心搭配</th></tr></thead><tbody>
+      <tr><td>challenge 挑战</td><td>challenging adj. 有挑战性的</td><td>face a challenge 面对挑战</td></tr>
+      <tr><td>confuse 使困惑</td><td>confusing（物）/ confused（人）</td><td>be confused about 对……困惑</td></tr>
+      <tr><td>fluent 流利的</td><td>fluently adv. / fluency n.</td><td>be fluent in English 英语流利</td></tr>
+      <tr><td>graduate 毕业</td><td>graduation n. 毕业</td><td>graduate from 从……毕业</td></tr>
+      <tr><td>recommend 建议</td><td>recommendation n. 推荐</td><td>recommend that sb (should) do</td></tr>
+      <tr><td>responsible 负责的</td><td>responsibility n. 责任</td><td>be responsible for 对……负责</td></tr>
+      <tr><td>attract 吸引</td><td>attractive adj. / attraction n.</td><td>be attracted to 喜爱</td></tr>
+      <tr><td>focus 集中</td><td>focused adj. 专注的</td><td>focus on 集中；特别关注</td></tr>
+      <tr><td>addict 入迷的人</td><td>addicted adj. / addiction n.</td><td>be addicted to 对……上瘾</td></tr>
+      <tr><td>prefer 较喜欢</td><td>preference n. 偏好</td><td>prefer A to B 喜欢 A 多于 B</td></tr>
+      <tr><td>advance 前进</td><td>advanced adj. 高级的</td><td>advanced literature 高级文学</td></tr>
+      <tr><td>survive 幸存</td><td>survival n. / survivor n.</td><td>survival skills 生存技能</td></tr>
+    </tbody></table>
+  </div>`;
+}
+function flipCard(i){
+  state.flipped[i]=!state.flipped[i];save();
+  const el=document.querySelectorAll(".vcard")[i];if(el)el.classList.toggle("flip",state.flipped[i]);
+}
+function renderPhrase(){
+  document.getElementById("s-phrase").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>重点短语（${PHRASES.length} 个）</h2>
+    <p class="lead">短语是完形、语法填空和写作的高频考点，注意介词搭配。</p>
+    <table><thead><tr><th style="width:32%">短语</th><th style="width:26%">释义</th><th>搭配要点 / 教材例句</th></tr></thead><tbody>
+    ${PHRASES.map(p=>`<tr><td class="en"><b>${p.en}</b></td><td>${p.cn}</td><td class="muted">${p.note}</td></tr>`).join("")}
+    </tbody></table>
+    <div class="tipbar"><b>高频陷阱：</b>get used to / be attracted to / be addicted to / look forward to 里的 <span class="hl">to 都是介词</span>，后面接名词或动词 -ing 形式，不接动词原形。</div>
+  </div>`;
+}
+function renderPattern(){
+  document.getElementById("s-pattern").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>重点句型（${PATTERNS.length} 句）</h2>
+    <p class="lead">全部选自教材课文与单元注释，建议背诵加粗句型，写作可直接迁移。</p>
+    ${PATTERNS.map(p=>`<div class="pattern"><div class="sen en">${p.en}</div><div class="cn">${p.cn}</div><div class="pt">${p.pt}</div></div>`).join("")}
+  </div>`;
+}
+function renderGrammar(){
+  document.getElementById("s-grammar").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>语法要点</h2>
+    <p class="lead">本单元语法重点是<b>名词短语、形容词短语、副词短语</b>，并复习动名词作主语、recommend 虚拟语气和介词 to 的用法。</p>
+    ${GRAMMAR.map(g=>`
+      <div class="gram"><div class="t">${g.t}</div><div class="d">${g.d}</div>
+      <table><thead><tr><th style="width:22%">类型</th><th style="width:33%">说明</th><th>例子</th></tr></thead><tbody>
+      ${g.ex.map(e=>`<tr><td>${e[0]}</td><td>${e[1]}</td><td class="en">${e[2]}</td></tr>`).join("")}
+      </tbody></table>
+      <div class="tipbar">${g.tip}</div></div>`).join("")}
+  </div>`;
+}
+function renderText(){
+  document.getElementById("s-text").innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>课文精读 · THE FRESHMAN CHALLENGE</h2>
+    <p class="lead">《新生挑战》——Adam 的美国高中生活。点击“看译文”展开逐段中文对照。</p>
+    ${TEXTP.map((p,i)=>`<div class="para"><div class="en"><span class="idx">${i+1}</span>${p.en}</div><div class="cn hide">${p.cn}</div><button class="showcn" onclick="toggleCn(this)">看译文</button></div>`).join("")}
+  </div>
+  <div class="card">
+    <h2><span class="bar"></span>写作范文 · A Letter of Advice</h2>
+    <p class="lead">给青少年写建议信。先读范文，再看结构模板。</p>
+    <div class="letter en">${ADVICE.replace(/\n/g,"<br>")}</div>
+    <h3>建议信结构模板</h3>
+    <table><thead><tr><th style="width:8%">顺序</th><th style="width:30%">内容</th><th>常用表达</th></tr></thead><tbody>
+      <tr><td>1</td><td>日期与称呼</td><td class="en">Dear …,</td></tr>
+      <tr><td>2</td><td>表明知道对方的困扰</td><td class="en">You wrote that …</td></tr>
+      <tr><td>3</td><td>理解对方的感受</td><td class="en">I understand quite well that …</td></tr>
+      <tr><td>4</td><td>提出建议</td><td class="en">I recommend that … / I think you should … / Why not …?</td></tr>
+      <tr><td>5</td><td>说明理由 + 期待效果</td><td class="en">because … / I am sure that …</td></tr>
+      <tr><td>6</td><td>结尾与署名</td><td class="en">All the best, / Best wishes,</td></tr>
+    </tbody></table>
+    <h3>考前必看 · 易错点清单</h3>
+    ${EASYMIST.map((m,i)=>`<div style="font-size:14px;padding:4px 0"><span class="chip o">${i+1}</span>${m}</div>`).join("")}
+  </div>`;
+}
+function toggleCn(btn){
+  const cn=btn.previousElementSibling;cn.classList.toggle("hide");
+  btn.textContent=cn.classList.contains("hide")?"看译文":"收起译文";
+}
+
+/* ==================== QUIZ ==================== */
+function renderQuiz(){
+  const mods=[...new Set(QUIZ.map(q=>q.mod))];
+  let html=`
+  <div class="card">
+    <div class="qbar">
+      <div><h2 style="display:inline"><span class="bar" style="display:inline-block;vertical-align:middle"></span> 练习闯关</h2></div>
+      <div class="qstat">已答 <b id="qDone">0</b> / ${QUIZ.length} 题 · 正确 <b id="qRight">0</b> 题 · 错题本 <b id="qWrong">0</b> 题</div>
+    </div>
+    <p class="lead">共 ${QUIZ.length} 题，含选择、填空、判断。填空答案都很短（多为单词或短语）；做错的题会自动进错题本。</p>
+  </div>`;
+  mods.forEach(m=>{
+    html+=`<div class="mod"><span class="mk">${m}</span></div>`;
+    QUIZ.filter(q=>q.mod===m).forEach(q=>{html+=qHtml(q);});
+  });
+  document.getElementById("s-quiz").innerHTML=html;
+  updateQuizStat();
+}
+function qHtml(q){
+  let body="";
+  if(q.type==="choice"||q.type==="judge"){
+    body=`<div class="opts">${q.opts.map(o=>`<button class="opt" data-q="${q.id}" data-v="${o.replace(/"/g,'&quot;')}" onclick="pick(this,${q.id})">${o}</button>`).join("")}</div>`;
+  }else{
+    body=`<div class="fillrow"><input type="text" id="in${q.id}" placeholder="在此输入答案" onkeydown="if(event.key==='Enter')submitFill(${q.id})"><button class="mini" onclick="submitFill(${q.id})">确定</button></div>`;
+  }
+  return `<div class="q" id="q${q.id}"><div class="qt"><span class="no">${q.id}</span>${q.q}</div>${body}<div class="fb" id="fb${q.id}"></div></div>`;
+}
+function norm(s){return String(s).trim().toLowerCase().replace(/[\s，。！？、；：""''（）]/g,"").replace(/[，,]$/,"");}
+function judge(qid,val){
+  const q=QUIZ.find(x=>x.id===qid);
+  const ok=q.type==="fill"?(q.accept||[q.ans]).some(a=>norm(a)===norm(val)):norm(val)===norm(q.ans);
+  state.answered[qid]=ok;
+  if(!ok){state.wrong[qid]={count:(state.wrong[qid]?state.wrong[qid].count:0)+1,ts:Date.now()};}
+  else{delete state.wrong[qid];}
+  save();
+  const box=document.getElementById("q"+qid);box.classList.remove("right","wrong");box.classList.add(ok?"right":"wrong");
+  const fb=document.getElementById("fb"+qid);
+  fb.className="fb show "+(ok?"ok":"no");
+  fb.innerHTML=ok?"回答正确！":`正确答案：<span class="ans">${q.ans}</span>${q.type==="fill"?'（你的答案：'+val+'）':''}`;
+  updateQuizStat();
+  return ok;
+}
+function pick(btn,qid){
+  const q=document.getElementById("q"+qid);
+  if(q.dataset.done==="1")return;
+  q.querySelectorAll(".opt").forEach(b=>b.classList.remove("sel"));btn.classList.add("sel");
+  q.dataset.done="1";
+  judge(qid,btn.dataset.v);
+  // 标记正确选项
+  const quiz=QUIZ.find(x=>x.id===qid);
+  q.querySelectorAll(".opt").forEach(b=>{if(norm(b.dataset.v)===norm(quiz.ans))b.classList.add("c");else if(b===btn)b.classList.add("x");});
+}
+function submitFill(qid){
+  const q=document.getElementById("q"+qid);
+  if(q.dataset.done==="1")return;
+  const inp=document.getElementById("in"+qid);const v=inp.value.trim();
+  if(!v){toast("请先输入答案");return;}
+  q.dataset.done="1";inp.disabled=true;
+  judge(qid,v);
+}
+function updateQuizStat(){
+  const d=Object.keys(state.answered).length;
+  const r=Object.values(state.answered).filter(Boolean).length;
+  const w=Object.keys(state.wrong).filter(k=>state.wrong[k].count>0).length;
+  const a=document.getElementById("qDone"),b=document.getElementById("qRight"),c=document.getElementById("qWrong");
+  if(a)a.textContent=d;if(b)b.textContent=r;if(c)c.textContent=w;
+}
+
+/* ==================== WRONG BOOK ==================== */
+function renderWrong(){
+  const ids=Object.keys(state.wrong).filter(k=>state.wrong[k].count>0).map(Number);
+  const el=document.getElementById("s-wrong");
+  if(!ids.length){el.innerHTML=`<div class="card"><div class="empty"><div class="big">◎</div>错题本还是空的，先去做练习闯关吧。</div></div>`;return;}
+  el.innerHTML=`
+  <div class="card">
+    <h2><span class="bar"></span>错题本（${ids.length} 题）</h2>
+    <p class="lead">这些题之前做错了。重做正确后会自动从错题本移出。答错次数越多，越要重点复习。</p>
+    ${ids.map(id=>{
+      const q=QUIZ.find(x=>x.id===id);
+      let input="";
+      if(q.type==="choice"||q.type==="judge"){
+        input=`<div class="opts">${q.opts.map(o=>`<button class="opt" onclick="redoPick(this,${q.id},'${o.replace(/'/g,"\\'")}')">${o}</button>`).join("")}</div>`;
+      }else{
+        input=`<div class="fillrow"><input type="text" id="rw${q.id}" placeholder="输入答案"><button class="mini" onclick="redoFill(${q.id})">确定</button></div>`;
+      }
+      return `<div class="witem" id="w${q.id}"><div class="qt"><span class="chip r">错 ${state.wrong[id].count} 次</span> ${q.q}</div><div class="meta">模块：${q.mod}</div>${input}<div class="fb" id="wfb${q.id}"></div></div>`;
+    }).join("")}
+  </div>`;
+}
+function redoPick(btn,qid,val){
+  const q=QUIZ.find(x=>x.id===qid);
+  const ok=norm(val)===norm(q.ans);
+  const fb=document.getElementById("wfb"+qid);fb.className="fb show "+(ok?"ok":"no");
+  if(ok){fb.innerHTML="重做正确，已移出错题本！";state.answered[qid]=true;delete state.wrong[qid];save();setTimeout(renderWrong,900);}
+  else{fb.innerHTML="还不对，再想想。正确答案："+q.ans;state.wrong[qid].count++;save();}
+}
+function redoFill(qid){
+  const inp=document.getElementById("rw"+qid);const v=inp.value.trim();
+  if(!v){toast("请先输入答案");return;}
+  const q=QUIZ.find(x=>x.id===qid);
+  const ok=(q.accept||[q.ans]).some(a=>norm(a)===norm(v));
+  const fb=document.getElementById("wfb"+qid);fb.className="fb show "+(ok?"ok":"no");
+  if(ok){fb.innerHTML="重做正确，已移出错题本！";state.answered[qid]=true;delete state.wrong[qid];save();setTimeout(renderWrong,900);}
+  else{fb.innerHTML="还不对，再想想。正确答案："+q.ans;state.wrong[qid].count++;save();}
+}
+
+/* ==================== RESET ==================== */
+function resetAll(){
+  if(!confirm("确定要清空所有学习进度、答题记录和错题本吗？此操作不可恢复。"))return;
+  state={wrong:{},answered:{},flipped:{}};save();
+  renderVocab();renderQuiz();renderWrong();updateQuizStat();
+  toast("进度已重置");
+}
+
+/* ==================== INIT ==================== */
+buildNav();
+renderOverview();renderVocab();renderPhrase();renderPattern();renderGrammar();renderText();renderQuiz();
+refreshBadge();refreshRing();
+</script>
+</body>
+</html>
